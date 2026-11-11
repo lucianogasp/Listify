@@ -11,12 +11,14 @@ export const AddingNewItem = ({onPost}: AddingNewItemProps) => {
       className='adding-new-item'
       onSubmit={onPost}
     >
-      <input type="text" />
-      <select name="item_status">
-        <option value="pending">PENDING</option>
-        <option value="in_progress">IN PROGRESS</option>
-        <option value="completed">COMPLETED</option>
-        <option value="cancelled">CANCELLED</option>
+      <input name="title" type="text" required/>
+
+      <select name="status" required>
+        <option defaultValue={""} disabled>Select...</option>
+        <option value="PENDING">PENDING</option>
+        <option value="IN_PROGRESS">IN PROGRESS</option>
+        <option value="COMPLETED">COMPLETED</option>
+        <option value="CANCELLED">CANCELLED</option>
       </select>
     </form>
   );

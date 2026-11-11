@@ -97,9 +97,11 @@ export const Dashboard = () => {
       {listArr.map((list) => (
         <li key={list.id}>
           <ListCard 
+            id={list.id}
             name={list.name} 
             description={list.description}
             items={itemArr.filter((item) => item.list_id === list.id)}
+            updateDashboard={updateDashboardArray}
           >
           </ListCard>
         </li>

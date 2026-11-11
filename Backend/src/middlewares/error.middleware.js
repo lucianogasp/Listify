@@ -8,7 +8,7 @@ export const errorMiddleware = (err, req, res, next) => {
       .status(400)
       .json({
         message: 'Invalid request data',
-        error : err.issues
+        error_issues : err.issues
       });
   }
 
