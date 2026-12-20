@@ -6,7 +6,7 @@ const authToken = new AuthToken();
 
 export const authMiddleware = (req, res, next) => {
   try {
-    const token = authToken.getTokenFromHeader(req.headers.authorization);
+    const token = authToken.getAuthorizationToken(req.headers.authorization);
     if(!token) throw new AppError(401, 'Malformed token');
     
     const decoded = authToken.verifyJWT(token);

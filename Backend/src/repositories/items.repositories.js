@@ -30,7 +30,7 @@ const getItemsByUserId = (userId) => {
         if(err) {
           rej(err);
         } else {
-          const convertedRows = itemBooleanConverter.ArraySqliteBooleanToBoolean(rows);
+          const convertedRows = itemBooleanConverter.arraySqliteBooleanToBoolean(rows);
           res(convertedRows);
         }
       }

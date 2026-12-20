@@ -18,16 +18,16 @@ export class AuthToken {
       { expiresIn: this.objectConfig.expiresInTime } // config Token
     );
   }
-
-  getTokenFromHeader = (header) => {
-    const token = header?.split(' ')[1];
-    return token;
-  }
-
+  
   verifyJWT = (token) => {
     return jwt.verify(
       token, // token
       this.secret, // Secret
     );
+  }
+  
+  getAuthorizationToken = (authorizationBearer) => {
+    const token = authorizationBearer?.split(' ')[1];
+    return token;
   }
 }
