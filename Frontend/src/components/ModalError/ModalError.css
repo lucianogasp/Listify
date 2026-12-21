@@ -1,0 +1,40 @@
+.error-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, .25);
+}
+.error-modal {
+  position: relative;
+
+  width: fit-content;
+  min-width: 17rem;
+  max-width: 25rem;
+  min-height: 5rem;
+
+  padding: .5rem;
+  border-radius: 1rem;
+  background-color: white;
+  box-shadow: 0 0 2rem 0 grey;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.error-modal .span-error-modal {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.error-modal .span-error-modal button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}

@@ -45,7 +45,7 @@ export const ListCard = ({ id, name, description, items, updateDashboard }: List
         `http://localhost:3000/lists/${id}/items`,
         token
       );
-      await ApiHandler.request<unknown>(
+      await ApiHandler.request<unknown, unknown>(
         apiService,
         'POST',
         {

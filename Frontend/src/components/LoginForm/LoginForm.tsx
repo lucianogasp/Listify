@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+// import components
+import { ErrorModal } from '@/components/ErrorModal/ErrorModal';
 
 // import modules
 import { ApiHandler } from '@/services/ApiHandler';
@@ -26,6 +30,8 @@ const postLoginOrRegister = async <TData, TBody>(endpoint: string, bodyObject?: 
 
 
 export const LoginForm = () => {
+  const [errorModal, setErrorModal] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const navigate = useNavigate();
   
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
@@ -68,16 +74,25 @@ export const LoginForm = () => {
       navigate('/dashboard');
     } catch (err) {
       console.error(err);
+
+      setErrorModal(true);
+      setErrorMessage((err as Error).message);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input name='email' type="text" placeholder='Email' required/>
-      <input name='password' type="password" placeholder='Password' required/>
+    <div>
+      <form onSubmit={handleSubmit}>
+        <input name='email' type="text" placeholder='Email' required/>
+        <input name='password' type="password" placeholder='Password' required/>
 
-      <button value='login'>Login</button>
-      <button value='register'>Register</button>
-    </form>
+        <button value='login'>Login</button>
+        <button value='register'>Register</button>
+      </form>
+      
+      {errorModal && (
+        <ErrorModal messageError={errorMessage} onClose={() => setErrorModal(false)} />
+      )}
+    </div>
   );
 }
