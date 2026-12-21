@@ -9,7 +9,7 @@ import './ListCard.css';
 
 // import modules
 import { ApiHandler } from '@/services/ApiHandler';
-import { ValidateFormData } from '@/utils/ValidateFormData';
+import { ValidateFormData } from '@/utils/HandleFormData';
 
 // import types
 import type { ItemApi } from '@/pages/Dashboard/Dashboard.data';

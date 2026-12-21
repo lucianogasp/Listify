@@ -8,7 +8,7 @@ import { PostListButton } from '@/components/PostListButton/PostListButton';
 
 // import modules
 import { ApiHandler } from '@/services/ApiHandler';
-import { ValidateFormData } from '@/utils/ValidateFormData';
+import { HandleFormData } from '@/utils/HandleFormData';
 import './Dashboard.css';
 
 // import types
@@ -31,7 +31,7 @@ export const Dashboard = () => {
       endpoint,
       token
     );
-    const data = await ApiHandler.request<TData>(
+    const data = await ApiHandler.request<TData, unknown>(
       apiService,
       'GET'
     );
@@ -61,14 +61,14 @@ export const Dashboard = () => {
     const nameForm = formData.get('name');
     const descriptionForm = formData.get('description');
     try {
-      ValidateFormData.validateType(nameForm, 'string');
-      ValidateFormData.validateType(descriptionForm, 'string');
+      HandleFormData.validateType(nameForm, 'string');
+      HandleFormData.validateType(descriptionForm, 'string');
 
       const apiService = ApiHandler.createInstance(
         'http://localhost:3000/lists',
         token
       );
-      await ApiHandler.request<unknown>(
+      await ApiHandler.request<unknown, unknown>(
         apiService,
         'POST',
         {
