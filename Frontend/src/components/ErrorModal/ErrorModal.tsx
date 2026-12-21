@@ -1,11 +1,14 @@
 import "./ErrorModal.css";
 
 type ErrorModalProps = {
-  messageError: string;
   onClose: () => void;
+  titleError: string;
+  statusError?: number;
+  messageError: string;
+  dataError?: object;
 };
 
-export const ErrorModal = ({ messageError, onClose }: ErrorModalProps) => {
+export const ErrorModal = ({ onClose, titleError, statusError, messageError, dataError }: ErrorModalProps) => {
   return (
     <div className='error-modal-overlay'>
       <div className='error-modal'>
@@ -15,10 +18,19 @@ export const ErrorModal = ({ messageError, onClose }: ErrorModalProps) => {
           </button>
         </div>
 
-        <div className='message'>
-          <h1>Failed to login or register.</h1>
+        <div className='info'>
+          <h1>{titleError}</h1>
+          {statusError && 
+            <h2>Status Code: {statusError}</h2>
+          }
           <h2>Message: </h2>
           <p>{messageError}</p>
+          {dataError && (
+            <div>
+              <h2>Data:</h2>
+              <pre>{JSON.stringify(dataError, null, 2)}</pre>
+            </div>
+          )}
         </div>
       </div>
     </div>

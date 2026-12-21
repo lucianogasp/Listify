@@ -9,7 +9,7 @@ import './ListCard.css';
 
 // import modules
 import { ApiHandler } from '@/services/ApiHandler';
-import { ValidateFormData } from '@/utils/HandleFormData';
+import { HandleFormData } from '@/utils/HandleFormData';
 
 // import types
 import type { ItemApi } from '@/pages/Dashboard/Dashboard.data';
@@ -37,9 +37,9 @@ export const ListCard = ({ id, name, description, items, updateDashboard }: List
     // const isPrioritizedForm = formData.get('is_prioritized');
     const statusForm = formData.get('status');
     try {
-      ValidateFormData.validateType(titleForm, 'string');
-      // ValidateFormData.validateType(isPrioritizedForm, 'boolean');
-      ValidateFormData.validateType(statusForm, 'string');
+      HandleFormData.validateType(titleForm, 'string');
+      // HandleFormData.validateType(isPrioritizedForm, 'boolean');
+      HandleFormData.validateType(statusForm, 'string');
 
       const apiService = ApiHandler.createInstance(
         `http://localhost:3000/lists/${id}/items`,

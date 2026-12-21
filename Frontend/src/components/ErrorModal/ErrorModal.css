@@ -27,6 +27,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
+  overflow: hidden;
 }
 .error-modal .close {
   width: 100%;
@@ -38,4 +40,12 @@
   background: transparent;
   cursor: pointer;
   font-size: 1rem;
+}
+.error-modal .info {
+  width: 100%;
+  min-width: 0;
+}
+.error-modal .info pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
