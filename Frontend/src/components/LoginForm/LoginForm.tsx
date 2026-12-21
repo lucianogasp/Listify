@@ -8,62 +8,66 @@ import './LoginForm.css';
 type TokenResponse = {
   token: string;
 }
+type BodyObject = {
+  email: string;
+  password: string;
+}
+
+const postLoginOrRegister = async <TData, TBody>(endpoint: string, bodyObject?: TBody): Promise<TData | undefined> => {
+  const apiService = ApiHandler.createInstance(endpoint);
+  const data = await ApiHandler.request<TData, TBody>(
+    apiService,
+    'POST',
+    bodyObject
+  );
+
+  return data;
+}
+
 
 export const LoginForm = () => {
   const navigate = useNavigate();
+  
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
+    event.preventDefault();
+    
+    const action = (event.nativeEvent.submitter as HTMLButtonElement).value;
+    let endpoint: string | undefined;
+    if(action === 'login') {
+      endpoint = 'http://localhost:3000/login';
+    } else if (action === 'register') {
+      endpoint = 'http://localhost:3000/register';
+    }
+    
+    const formData = new FormData(event.currentTarget);
+    const emailForm = formData.get('email');
+    const passwordForm = formData.get('password');
 
-  const postLoginOrRegister = async <TData,>(formData: FormData, endpoint: string): Promise<TData | undefined> => {
     try {
-      const emailForm = formData.get('email');
-      const passwordForm = formData.get('password');
+      if(!endpoint) {
+        throw new Error('Invalid action. Must be: "login" or "register"');
+      }
+
       ValidateFormData.validateType(emailForm, 'string');
       ValidateFormData.validateType(passwordForm, 'string');
-
-      const apiService = ApiHandler.createInstance(
-        endpoint
-      );
-      const data = await ApiHandler.request<TData>(
-        apiService,
-        'POST',
+    
+      const data = await postLoginOrRegister<TokenResponse, BodyObject>(
+        endpoint,
         {
           email: emailForm as string,
           password: passwordForm as string
         }
       );
-      return data;
-    } catch(err) {
-      console.error(err);
-    }
-  }
-
-  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
-    event.preventDefault();
     
-    const formData = new FormData(event.currentTarget);
-    try {
-      const action = (event.nativeEvent.submitter as HTMLButtonElement).value;
-      let endpoint: string | undefined;
-      if(action === 'login') {
-        endpoint = 'http://localhost:3000/login';
-      } else if (action === 'register') {
-        endpoint = 'http://localhost:3000/register';
+      if(!data) {
+        throw new Error('Failed to obtain data from the API');
       }
-
-      if(!endpoint) {
-        throw new Error('Invalid action. Must be: "login" or "register"');
-      }
-      const data = await postLoginOrRegister<TokenResponse>(
-        formData,
-        endpoint
-      );
-      if(data) {
-        localStorage.setItem('token', data.token);
-      }
-    } catch(err) {
-      console.error(err);
-
-    } finally {
+    
+      localStorage.setItem('token', data.token);
+    
       navigate('/dashboard');
+    } catch (err) {
+      console.error(err);
     }
   }
 
