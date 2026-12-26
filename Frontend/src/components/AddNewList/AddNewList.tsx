@@ -4,7 +4,7 @@ type addNewListProps = {
   createNewList: () => void;
 }
 
-export const AddNewList = ({createNewList}: addNewListProps) => {
+export const AddNewList = ({ createNewList }: addNewListProps) => {
   return (
     <section className='add-new-list'>
       <div onClick={createNewList}>

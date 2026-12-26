@@ -11,20 +11,8 @@ import { HandleFormData } from '@/utils/HandleFormData';
 import { handleAction } from '@/utils/handleAction';
 import './LoginForm.css';
 
-type TokenResponse = {
-  token: string;
-}
-export type BodyObject = {
-  email: string;
-  password: string;
-}
-
-type ErrorInfoObject = {
-  titleError: string;
-  statusError?: number;
-  messageError: string;
-  dataError?: object;
-}
+// import types
+import type { TokenResponse, BodyObject, ErrorInfoObject } from './LoginForm.data';
 
 const postAuthCredentials = async <TData, TBody>(endpoint: string, bodyObject?: TBody): Promise<TData> => {
   const apiService = ApiHandler.createInstance(endpoint);
@@ -54,12 +42,15 @@ export const LoginForm = () => {
       const action = (event.nativeEvent.submitter as HTMLButtonElement).value;
       const endpoint = handleAction(action);
 
-      const { email, password } = HandleFormData.extractFormData(new FormData(event.currentTarget));
+      const { email, password } = HandleFormData.extractFormData(
+        new FormData(event.currentTarget),
+        ['email', 'password']
+      );
       const data = await postAuthCredentials<TokenResponse, BodyObject>(
         endpoint,
         {
-          email,
-          password
+          email: email as string,
+          password: password as string
         }
       );
         

@@ -1,18 +1,18 @@
-import type { BodyObject } from '@/components/LoginForm/LoginForm';
+type ExtractedData = { 
+  [key: string]: FormDataEntryValue | null 
+};
 
 export class HandleFormData {
 
-  static extractFormData(formData: FormData): BodyObject {
-    const email = formData.get('email');
-    const password = formData.get('password');
+  static extractFormData(formData: FormData, fields: string[]): ExtractedData {
+    const extractedData: ExtractedData = {};
 
-    this.validateType(email, 'string');
-    this.validateType(password, 'string');
+    fields.forEach(field => {
+      extractedData[field] = formData.get(field);
+      this.validateType(extractedData[field], 'string');
+    });
 
-    return {
-      email: email as string,
-      password: password as string
-    };
+    return extractedData;
   }
 
   static validateType(value: FormDataEntryValue | null, type: string): void {

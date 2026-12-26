@@ -22,3 +22,8 @@ export type ItemsData = {
 } | undefined;
 
 export type MethodApi = 'POST' | 'GET' | 'PUT' | 'PATCH' | 'DELETE';
+
+export type BodyObject = {
+  name: string,
+  description: string
+}

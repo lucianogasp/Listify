@@ -4,7 +4,7 @@ type AddingNewListProps = {
   onPost: (event: React.SubmitEvent<HTMLFormElement>) => void;
 }
 
-export const AddingNewList = ({onPost}: AddingNewListProps) => {
+export const AddingNewList = ({ onPost }: AddingNewListProps) => {
   return(
     <form 
       id='adding-list-form' 

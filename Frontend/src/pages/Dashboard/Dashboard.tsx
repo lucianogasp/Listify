@@ -17,26 +17,47 @@ import {
   type ItemApi, 
   type ListsData, 
   type ItemsData, 
+  type BodyObject
 } from './Dashboard.data';
+
+const getAllApi = async <TData,>(endpoint: string): Promise<TData | undefined> => {
+  const token = localStorage.getItem('token') ?? undefined;
+
+  const apiService = ApiHandler.createInstance(endpoint, token);
+  const data = await ApiHandler.request<TData, null>(
+    apiService,
+    'GET'
+  );
+
+  if(!data) {
+    throw new Error('Failed to obtain data from the API');
+  }
+
+  return data;
+};
+
+const postListsApi = async <TData, TBody>(endpoint: string, bodyObject?: TBody): Promise<TData> => {
+  const token = localStorage.getItem('token') ?? undefined;
+
+  const apiService = ApiHandler.createInstance(endpoint, token);
+  const data = await ApiHandler.request<TData, TBody>(
+    apiService,
+    'POST',
+    bodyObject
+  );
+
+  if(!data) {
+    throw new Error('Failed to obtain data from the API');
+  }
+
+  return data;
+}
 
 export const Dashboard = () => {
   const [listArr, setListArr] = useState<ListApi[]>([]);
   const [itemArr, setItemArr] = useState<ItemApi[]>([]);
   const [isAddingNewList, setIsAddingNewList] = useState<boolean>(false);
 
-  const getAllApi = async <TData,>(endpoint: string): Promise<TData | undefined> => {
-    const token = localStorage.getItem('token') ?? undefined;
-
-    const apiService = ApiHandler.createInstance(
-      endpoint,
-      token
-    );
-    const data = await ApiHandler.request<TData, unknown>(
-      apiService,
-      'GET'
-    );
-    return data;
-  };  
   
   const updateDashboardArray = async (): Promise<void> => {
     try {
@@ -55,25 +76,15 @@ export const Dashboard = () => {
 
     if(!isAddingNewList) return;
 
-    const token = localStorage.getItem('token') ?? undefined;
-
-    const formData = new FormData(event.currentTarget);
-    const nameForm = formData.get('name');
-    const descriptionForm = formData.get('description');
     try {
-      HandleFormData.validateType(nameForm, 'string');
-      HandleFormData.validateType(descriptionForm, 'string');
-
-      const apiService = ApiHandler.createInstance(
-        'http://localhost:3000/lists',
-        token
+      const { name, description } = HandleFormData.extractFormData(
+        new FormData(event.currentTarget), ['name', 'description']
       );
-      await ApiHandler.request<unknown, unknown>(
-        apiService,
-        'POST',
+      await postListsApi<ListApi, BodyObject>(
+        'http://localhost:3000/lists',
         {
-          name: nameForm as string,
-          description: descriptionForm as string
+          name: name as string,
+          description: description as string
         }
       );
 
