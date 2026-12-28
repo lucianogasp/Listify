@@ -14,12 +14,14 @@ export const AddingNewItem = ({onPost}: AddingNewItemProps) => {
       <input name="title" type="text" required/>
 
       <select name="status" required>
-        <option defaultValue={""} disabled>Select...</option>
         <option value="PENDING">PENDING</option>
         <option value="IN_PROGRESS">IN PROGRESS</option>
         <option value="COMPLETED">COMPLETED</option>
         <option value="CANCELLED">CANCELLED</option>
       </select>
+
+      <label htmlFor="is_prioritized">Is Prioritized?</label>
+      <input id="is_prioritized" type="checkbox" name="is_prioritized" value="true"/>
     </form>
   );
 } 

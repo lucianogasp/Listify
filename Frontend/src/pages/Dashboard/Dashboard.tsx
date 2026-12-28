@@ -17,7 +17,7 @@ import {
   type ItemApi, 
   type ListsData, 
   type ItemsData, 
-  type BodyObject
+  type ListBodyObject
 } from './Dashboard.data';
 
 const getAllApi = async <TData,>(endpoint: string): Promise<TData | undefined> => {
@@ -77,14 +77,19 @@ export const Dashboard = () => {
     if(!isAddingNewList) return;
 
     try {
-      const { name, description } = HandleFormData.extractFormData(
-        new FormData(event.currentTarget), ['name', 'description']
+      const formValues = HandleFormData.extractFormData(
+        new FormData(event.currentTarget), 
+        ['name', 'description']
       );
-      await postListsApi<ListApi, BodyObject>(
+
+      const name = HandleFormData.validateType(formValues.name, 'string') as string;
+      const description = HandleFormData.validateType(formValues.description, 'string') as string;
+
+      await postListsApi<ListApi, ListBodyObject>(
         'http://localhost:3000/lists',
         {
-          name: name as string,
-          description: description as string
+          name,
+          description
         }
       );
 

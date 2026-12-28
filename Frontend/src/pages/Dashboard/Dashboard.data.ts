@@ -23,7 +23,13 @@ export type ItemsData = {
 
 export type MethodApi = 'POST' | 'GET' | 'PUT' | 'PATCH' | 'DELETE';
 
-export type BodyObject = {
+export type ListBodyObject = {
   name: string,
   description: string
+}
+
+export type ItemBodyObject = {
+  title: string,
+  is_prioritized: boolean,
+  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
 }

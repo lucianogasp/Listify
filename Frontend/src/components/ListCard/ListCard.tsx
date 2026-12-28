@@ -12,7 +12,7 @@ import { ApiHandler } from '@/services/ApiHandler';
 import { HandleFormData } from '@/utils/HandleFormData';
 
 // import types
-import type { ItemApi } from '@/pages/Dashboard/Dashboard.data';
+import type { ItemBodyObject, ItemApi } from '@/pages/Dashboard/Dashboard.data';
 
 type ListCardProps = {
   id: number;
@@ -20,6 +20,23 @@ type ListCardProps = {
   description: string;
   items: ItemApi[];
   updateDashboard: () => Promise<void>;
+}
+
+const postItemsApi = async <TData, TBody>(endpoint: string, bodyObject?: TBody): Promise<TData> => {
+  const token = localStorage.getItem('token') ?? undefined;
+
+  const apiService = ApiHandler.createInstance(endpoint, token);
+  const data = await ApiHandler.request<TData, TBody>(
+    apiService,
+    'POST',
+    bodyObject
+  );
+
+  if(!data) {
+    throw new Error('Failed to obtain data from the API');
+  }
+
+  return data;
 }
 
 export const ListCard = ({ id, name, description, items, updateDashboard }: ListCardProps) => {
@@ -30,28 +47,27 @@ export const ListCard = ({ id, name, description, items, updateDashboard }: List
   
     if(!isAddingNewItem) return;
     
-    const token = localStorage.getItem('token') ?? undefined;
-
-    const formData = new FormData(event.currentTarget);
-    const titleForm = formData.get('title');
-    // const isPrioritizedForm = formData.get('is_prioritized');
-    const statusForm = formData.get('status');
     try {
-      HandleFormData.validateType(titleForm, 'string');
-      // HandleFormData.validateType(isPrioritizedForm, 'boolean');
-      HandleFormData.validateType(statusForm, 'string');
-
-      const apiService = ApiHandler.createInstance(
-        `http://localhost:3000/lists/${id}/items`,
-        token
+      const formValues = HandleFormData.extractFormData(
+        new FormData(event.currentTarget), 
+        ['title', 'is_prioritized', 'status']
       );
-      await ApiHandler.request<unknown, unknown>(
-        apiService,
-        'POST',
+
+      const title = HandleFormData.validateType(formValues.title, 'string') as string;
+
+      if(formValues.is_prioritized !== 'true' && formValues.is_prioritized !== null) {
+        throw new Error('Incorrect type derived from FormDataValues in "is_prioritized" field.');
+      }
+      const is_prioritized = formValues.is_prioritized === 'true' ? true : false;
+      const status = HandleFormData.validateType(formValues.status, 'string') as ItemBodyObject['status'];
+
+
+      await postItemsApi<ItemApi, ItemBodyObject>(
+        `http://localhost:3000/lists/${id}/items`,
         {
-          title: titleForm as string,
-          is_prioritized: false as boolean,
-          status: statusForm as string
+          title,
+          is_prioritized,
+          status
         }
       );
 
